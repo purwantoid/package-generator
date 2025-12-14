@@ -1,0 +1,10 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{NAMESPACE}};
+
+class {{PACKAGE_NAME_STUDLY}}
+{
+    // Build your next great package.
+}

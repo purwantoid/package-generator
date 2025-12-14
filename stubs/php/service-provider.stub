@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+namespace {{NAMESPACE}};
+
+use Illuminate\Support\ServiceProvider;
+
+class {{PACKAGE_NAME_STUDLY}}ServiceProvider extends ServiceProvider
+{
+    /**
+     * Bootstrap the application services.
+     */
+    public function boot(): void
+    {
+        /*
+         * Optional methods to load your package assets
+         */
+        // $this->loadTranslationsFrom(__DIR__.'/../resources/lang', '{{PACKAGE_NAME_KEBAB}}');
+        // $this->loadViewsFrom(__DIR__.'/../resources/views', '{{PACKAGE_NAME_KEBAB}}');
+        // $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+        // $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
+
+        if ($this->app->runningInConsole()) {
+            $this->publishes([
+                __DIR__.'/../config/{{PACKAGE_NAME_KEBAB}}.php' => config_path('{{PACKAGE_NAME_KEBAB}}.php'),
+            ], 'config');
+
+            // Publishing the views.
+            /*$this->publishes([
+                __DIR__.'/../resources/views' => resource_path('views/vendor/{{PACKAGE_NAME_KEBAB}}'),
+            ], 'views');*/
+        }
+    }
+
+    /**
+     * Register the application services.
+     */
+    public function register(): void
+    {
+        // Automatically apply the package configuration
+        $this->mergeConfigFrom(__DIR__.'/../config/{{PACKAGE_NAME_KEBAB}}.php', '{{PACKAGE_NAME_KEBAB}}');
+
+        // Register the main class to use with the facade
+        $this->app->singleton('{{PACKAGE_NAME_KEBAB}}', function () {
+            return new {{PACKAGE_NAME_STUDLY}};
+        });
+    }
+}

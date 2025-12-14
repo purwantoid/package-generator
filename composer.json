@@ -1,0 +1,71 @@
+{
+    "name": "purwantoid/package-generator",
+    "description": "Easy creation with Laravel package.",
+    "keywords": [
+        "laravel-package",
+        "Laravel package",
+        "easy package",
+        "Laravel",
+        "Laravel package package"
+    ],
+    "type": "laravel-package",
+    "authors": [
+        {
+            "name": "Purwantoid",
+            "email": "purwanto.dev@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "PurwantoId\\PackageGenerator\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "PurwantoId\\PackageGenerator\\Tests\\": "tests/"
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^9.0|^10.0|^11.0|^12.0",
+        "illuminate/filesystem": "^12.42"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.8",
+        "laravel/pint": "^1.26",
+        "nunomaduro/collision": "^8.5",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpunit/phpunit": "^10.5",
+        "rector/rector": "^2.2",
+        "roave/security-advisories": "dev-latest"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "PurwantoId\\PackageGenerator\\PackageGeneratorServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "preferred-install": "dist",
+        "allow-plugins": {
+            "phpstan/extension-installer": true
+        }
+    },
+    "scripts": {
+        "lint": "pint",
+        "refactor": "rector",
+        "test:lint": "pint --test",
+        "test:refactor": "rector --dry-run",
+        "pest": "vendor/bin/phpunit --testdox",
+        "test": [
+            "@test:lint",
+            "@test:pest",
+            "@test:refactor"
+        ]
+    }
+}

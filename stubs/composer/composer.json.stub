@@ -1,0 +1,58 @@
+{
+    "name": "{{COMPOSER_NAME}}",
+    "description": "A Laravel package for {{PACKAGE_NAME_STUDLY}}",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Your Name",
+            "email": "your.email@example.com"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^10.0|^11.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.8",
+        "laravel/pint": "^1.26",
+        "nunomaduro/collision": "^8.5",
+        "phpstan/extension-installer": "^1.4",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpunit/phpunit": "^10.5",
+        "rector/rector": "^2.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "{{NAMESPACE_ESCAPED}}\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "{{NAMESPACE_ESCAPED}}\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "{{NAMESPACE_ESCAPED}}\\{{PACKAGE_NAME_STUDLY}}ServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "lint": "pint",
+        "refactor": "rector",
+        "test:lint": "pint --test",
+        "test:refactor": "rector --dry-run",
+        "test-dox": "vendor/bin/phpunit --testdox",
+        "test": [
+            "@test:lint",
+            "@test:test-dox",
+            "@test:refactor"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
